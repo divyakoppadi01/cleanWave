@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+require("dotenv").config();   // 👈 ADD THIS
 
 const authRoutes = require("./routes/auth");
 
@@ -10,13 +11,12 @@ app.use(cors());
 app.use(express.json());
 
 mongoose
-  .connect("mongodb://127.0.0.1:27017/clearwave")
-  .then(() => console.log("MongoDB Connected"))
-  .catch(err => console.log(err));
+  .connect(process.env.MONGODB_URI)
+  .then(() => console.log("MongoDB Atlas Connected ✅"))
+  .catch(err => console.log("DB error:", err));
 
 app.use("/api/auth", authRoutes);
 
-// 🔥 IMPORTANT FIX
-app.listen(3002, "0.0.0.0", () => {
+app.listen(3002, () => {
   console.log("Server running on port 3002");
 });
